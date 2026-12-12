@@ -1,0 +1,49 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe job pairs-reduce
+Name:                     pairs-reduce
+Namespace:                vk-lab5-1212211928
+Selector:                 batch.kubernetes.io/controller-uid=7e566500-b2ae-4779-916b-d0104240368e
+Labels:                   batch.kubernetes.io/controller-uid=7e566500-b2ae-4779-916b-d0104240368e
+                          batch.kubernetes.io/job-name=pairs-reduce
+                          controller-uid=7e566500-b2ae-4779-916b-d0104240368e
+                          job-name=pairs-reduce
+Annotations:              <none>
+Parallelism:              1
+Completions:              1
+Completion Mode:          NonIndexed
+Suspend:                  false
+Backoff Limit:            0
+Start Time:               Sat, 12 Dec 2026 21:20:42 +0300
+Completed At:             Sat, 12 Dec 2026 21:20:46 +0300
+Duration:                 4s
+Active Deadline Seconds:  180s
+Pods Statuses:            0 Active (0 Ready) / 1 Succeeded / 0 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=7e566500-b2ae-4779-916b-d0104240368e
+           batch.kubernetes.io/job-name=pairs-reduce
+           controller-uid=7e566500-b2ae-4779-916b-d0104240368e
+           job-name=pairs-reduce
+  Containers:
+   pairs:
+    Image:      vk-lab5-pairs:local
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      reduce
+    Limits:
+      cpu:     500m
+      memory:  160Mi
+    Requests:
+      cpu:     100m
+      memory:  32Mi
+    Environment Variables from:
+      lab5-s3      Secret  Optional: false
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  4s    job-controller  Created pod: pairs-reduce-xm6ch
+  Normal  Completed         0s    job-controller  Job completed

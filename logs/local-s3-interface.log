@@ -1,0 +1,15 @@
+{"bucket": "vacancies", "key": "hh_it_ai_analysis.csv", "bytes": 4246144, "sha256": "746c765d67727ebcd3eb02dcbf69a426ad1d1f413c1640a289952a8f3a84d077"}
+{"bucket": "vacancies", "key": "hh_vacancies_part_1.json", "bytes": 611263, "sha256": "946820932cdbf2adcc7eec7ceb7e7083f27cfd441af1af0c0b195f71913aefbb"}
+{"bucket": "vacancies", "key": "hh_vacancies_part_2.json", "bytes": 613096, "sha256": "65e3c43a64ddd6508879626b0b8ca9e2aac11f0843bbf75a005be636a84a5e93"}
+{"bucket": "vacancies", "key": "hh_vacancies_part_3.json", "bytes": 624444, "sha256": "26577e0def005a2fe2234de0dd2dbe61980b578be42b1347f9e8c3846338f14d"}
+{"bucket": "hh-lake", "key": "vacancies/hh-it-ai.ndjson", "bytes": 946052, "sha256": "d8b622020fd1eb4b805cc050fa0737e9bfe45cb3b58aa8cc01dd3a15a9a3235f"}
+{"bucket": "hh-lake", "key": "parts/part-0.ndjson", "bytes": 243329, "sha256": "83166914931c195ed53ec2f6bed5b132674ea0983d6c9fa51d3dd70f7d242bcc"}
+{"bucket": "hh-lake", "key": "parts/part-1.ndjson", "bytes": 233976, "sha256": "76a9984a21e545c1a8488c139925a4e92f9997ff99424e0b1f96340adf3c19ad"}
+{"bucket": "hh-lake", "key": "parts/part-2.ndjson", "bytes": 223001, "sha256": "40968c51ca6f1d1701b9dc1e1ba5c1464390356dc4d78edc36e0b613ae27ecc7"}
+{"bucket": "hh-lake", "key": "parts/part-3.ndjson", "bytes": 245746, "sha256": "0c9b904a099cf29d521493ab17f6fd896a2cacf27fb37183e34b397ad92d3bd9"}
+{"shard": 0, "unique_pairs": 487, "total": 1984, "peak_rss_bytes": 37015552, "cgroup_peak_bytes": null}
+{"shard": 1, "unique_pairs": 3, "total": 3, "peak_rss_bytes": 37019648, "cgroup_peak_bytes": null}
+{"shard": 2, "unique_pairs": 0, "total": 0, "peak_rss_bytes": 37019648, "cgroup_peak_bytes": null}
+{"shard": 3, "unique_pairs": 19, "total": 63, "peak_rss_bytes": 37019648, "cgroup_peak_bytes": null}
+{"matched_lab3": true, "unique_pairs": 488, "total": 2050, "top10": ["2,fastapi,python,,119", "2,django,python,,78", "2,python,rest,,56", "2,postgresql,python,,53", "2,python,sql,,45", "2,django,fastapi,,38", "2,llm,python,,35", "2,pytest,python,,32", "2,oop,python,,31", "2,docker,python,,30"], "peak_rss_bytes": 37044224, "cgroup_peak_bytes": null}
+In-memory S3 interface test passed. No Kubernetes was involved.

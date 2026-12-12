@@ -1,0 +1,1 @@
+{"matched_lab3": true, "unique_pairs": 488, "total": 2050, "top10": ["2,fastapi,python,,119", "2,django,python,,78", "2,python,rest,,56", "2,postgresql,python,,53", "2,python,sql,,45", "2,django,fastapi,,38", "2,llm,python,,35", "2,pytest,python,,32", "2,oop,python,,31", "2,docker,python,,30"], "peak_rss_bytes": 28905472, "cgroup_peak_bytes": null}

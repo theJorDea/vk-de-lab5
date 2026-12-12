@@ -1,0 +1,57 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe pod cpu-high
+Name:                 cpu-high
+Namespace:            vk-lab5-1212211928
+Priority:             0
+Priority Class Name:  vk-lab5-1212211928-high
+Service Account:      default
+Node:                 desktop-control-plane/172.27.0.2
+Start Time:           Sat, 12 Dec 2026 21:20:55 +0300
+Labels:               <none>
+Annotations:          <none>
+Status:               Running
+IP:                   10.244.0.17
+IPs:
+  IP:  10.244.0.17
+Containers:
+  reserve:
+    Container ID:  containerd://40e4fa0f5b667dff13bbd3e78950ee7b43b01b7d2d99da4c069510d355c6fd4b
+    Image:         vk-lab5-pairs:local
+    Image ID:      docker.io/library/import-2026-12-12@sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b
+    Port:          <none>
+    Host Port:     <none>
+    Command:
+      python
+      -c
+      import time; time.sleep(600)
+    State:          Running
+      Started:      Sat, 12 Dec 2026 21:20:55 +0300
+    Ready:          True
+    Restart Count:  0
+    Limits:
+      cpu:     300m
+      memory:  64Mi
+    Requests:
+      cpu:        300m
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               kubernetes.io/hostname=desktop-control-plane
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  3s    default-scheduler  0/1 nodes are available: 1 Insufficient cpu.
+  Normal   Scheduled         1s    default-scheduler  Successfully assigned vk-lab5-1212211928/cpu-high to desktop-control-plane
+  Normal   Pulled            1s    kubelet            spec.containers{reserve}: Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+  Normal   Created           1s    kubelet            spec.containers{reserve}: Container created
+  Normal   Started           1s    kubelet            spec.containers{reserve}: Container started

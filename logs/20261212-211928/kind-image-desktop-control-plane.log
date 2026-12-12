@@ -1,0 +1,151 @@
+$ docker --context desktop-linux exec desktop-control-plane crictl inspecti vk-lab5-pairs:local
+{
+  "info": {
+    "chainID": "sha256:3914524649fc4663ff3ec192f659e168e255d1efe7d9e09d1f94e82b8e8b803d",
+    "imageSpec": {
+      "architecture": "amd64",
+      "config": {
+        "Entrypoint": [
+          "python",
+          "/app/pairs.py"
+        ],
+        "Env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "LANG=C.UTF-8",
+          "PYTHON_VERSION=3.14.11",
+          "PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "PYTHONUNBUFFERED=1",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ],
+        "User": "10001:10001",
+        "WorkingDir": "/app"
+      },
+      "created": "2026-12-12T16:06:23.702699178Z",
+      "history": [
+        {
+          "comment": "debuerreotype 0.17",
+          "created": "2026-11-23T00:00:00Z",
+          "created_by": "# debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:08:49.74713725Z",
+          "created_by": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:08:49.74713725Z",
+          "created_by": "ENV LANG=C.UTF-8",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:08:49.74713725Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tca-certificates \t\tnetbase \t\ttzdata \t; \tapt-get dist-clean # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:08:49.74713725Z",
+          "created_by": "ENV PYTHON_VERSION=3.14.11",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:08:49.74713725Z",
+          "created_by": "ENV PYTHON_SHA256=700b6544c39dab58dcde2d9358e77a3408995aa1bf9fa6eb51105432fe4e6335",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:15:53.466272347Z",
+          "created_by": "RUN /bin/sh -c set -eux; \t\tsavedAptMark=\"$(apt-mark showmanual)\"; \tapt-get update; \tapt-get install -y --no-install-recommends \t\tdpkg-dev \t\tg++ \t\tgcc \t\tgnupg \t\tlibbluetooth-dev \t\tlibbz2-dev \t\tlibc6-dev \t\tlibdb-dev \t\tlibffi-dev \t\tlibgdbm-dev \t\tliblzma-dev \t\tlibncursesw5-dev \t\tlibreadline-dev \t\tlibsqlite3-dev \t\tlibssl-dev \t\tlibzstd-dev \t\tmake \t\ttk-dev \t\tuuid-dev \t\twget \t\txz-utils \t\tzlib1g-dev \t; \t\twget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\"; \techo \"$PYTHON_SHA256 *python.tar.xz\" | sha256sum -c -; \tmkdir -p /usr/src/python; \ttar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; \trm python.tar.xz; \t\tcd /usr/src/python; \tgnuArch=\"$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)\"; \t./configure \t\t--build=\"$gnuArch\" \t\t--enable-loadable-sqlite-extensions \t\t--enable-optimizations \t\t--enable-option-checking=fatal \t\t--enable-shared \t\t$(test \"${gnuArch%%-*}\" != 'riscv64' \u0026\u0026 echo '--with-lto') \t\t--with-ensurepip \t; \tnproc=\"$(nproc)\"; \tEXTRA_CFLAGS=\"$(dpkg-buildflags --get CFLAGS)\"; \tLDFLAGS=\"$(dpkg-buildflags --get LDFLAGS)\"; \tLDFLAGS=\"${LDFLAGS:-} -Wl,--strip-all\"; \tarch=\"$(dpkg --print-architecture)\"; arch=\"${arch##*-}\"; \tcase \"$arch\" in \t\tamd64|arm64) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer\"; \t\t\t;; \t\ti386) \t\t\t;; \t\t*) \t\t\tEXTRA_CFLAGS=\"${EXTRA_CFLAGS:-} -fno-omit-frame-pointer\"; \t\t\t;; \tesac; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-}\" \t; \trm python; \tmake -j \"$nproc\" \t\t\"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}\" \t\t\"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\\$\\$ORIGIN/../lib'\" \t\tpython \t; \tmake install; \t\tcd /; \trm -rf /usr/src/python; \t\tfind /usr/local -depth \t\t\\( \t\t\t\\( -type d -a \\( -name test -o -name tests -o -name idle_test \\) \\) \t\t\t-o \\( -type f -a \\( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \\) \\) \t\t\\) -exec rm -rf '{}' + \t; \t\tldconfig; \t\tapt-mark auto '.*' \u003e /dev/null; \tapt-mark manual $savedAptMark; \tfind /usr/local -type f -executable -not \\( -name '*tkinter*' \\) -exec ldd '{}' ';' \t\t| awk '/=\u003e/ { so = $(NF-1); if (index(so, \"/usr/local/\") == 1) { next }; gsub(\"^/(usr/)?\", \"\", so); printf \"*%s\\n\", so }' \t\t| sort -u \t\t| xargs -rt dpkg-query --search \t\t| awk 'sub(\":$\", \"\", $1) { print $1 }' \t\t| sort -u \t\t| xargs -r apt-mark manual \t; \tapt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \tapt-get dist-clean; \t\texport PYTHONDONTWRITEBYTECODE=1; \tpython3 --version; \tpip3 --version # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:15:53.539461586Z",
+          "created_by": "RUN /bin/sh -c set -eux; \tfor src in idle3 pip3 pydoc3 python3 python3-config; do \t\tdst=\"$(echo \"$src\" | tr -d 3)\"; \t\t[ -s \"/usr/local/bin/$src\" ]; \t\t[ ! -e \"/usr/local/bin/$dst\" ]; \t\tln -svT \"$src\" \"/usr/local/bin/$dst\"; \tdone # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-08T22:15:53.539461586Z",
+          "created_by": "CMD [\"python3\"]",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:11.496988731Z",
+          "created_by": "WORKDIR /app"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:20.960922173Z",
+          "created_by": "RUN /bin/sh -c pip install --no-cache-dir \"boto3\u003e=1.35,\u003c2\" \"psutil\u003e=6,\u003c9\" # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:21.905666977Z",
+          "created_by": "COPY pairs.py pipeline.py ./ # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:22.998621391Z",
+          "created_by": "COPY data/hh-it-ai.ndjson data/skills-2-reference.csv /app/data/ # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:23.702699178Z",
+          "created_by": "COPY data/lab2/ /app/data/lab2/ # buildkit"
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:23.702699178Z",
+          "created_by": "USER 10001:10001",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:23.702699178Z",
+          "created_by": "ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1",
+          "empty_layer": true
+        },
+        {
+          "comment": "buildkit.dockerfile.v0",
+          "created": "2026-12-12T16:06:23.702699178Z",
+          "created_by": "ENTRYPOINT [\"python\" \"/app/pairs.py\"]",
+          "empty_layer": true
+        }
+      ],
+      "os": "linux",
+      "rootfs": {
+        "diff_ids": [
+          "sha256:54ae9782e24f4abba5eebc5cc388f983b590abb011b69f20e0e592240bb7a698",
+          "sha256:21501f1ab302210b5ff78610c3c53e62c25d78d7e59e1c0f7fdd85f5fec89050",
+          "sha256:57126596b1992318fdd695609ca5aaaec90619d53b18393984787758e4be5f18",
+          "sha256:a7751ac4c65d296fdbdec7320f38153bc91549facab878d5645b6dd1c61373f3",
+          "sha256:fe654d6231a777b16002c2ce282762fd8808654ff330cfabf651de6365aa3c71",
+          "sha256:7fab9b9ecaef3b82f7dd4eb577b784f288172da6e54640a6e1265c3829bb0ffb",
+          "sha256:f7c8556736597de804a2bbb293e9fe2268924f8fa18351a31da1454d92716c99",
+          "sha256:a90517721bb40d6083f5dcb52bfdde1fcc3e968e2c9cf8fe8655b029222b58dd",
+          "sha256:993b04b5c7ca5771b98f598d42c43a38483956f9d01177c7c1d59519f6aae22f"
+        ],
+        "type": "layers"
+      }
+    }
+  },
+  "status": {
+    "id": "sha256:f9189f3e802de49f08124dbe3680f9aa6bf97555012db6eead59b88ccaf2a64e",
+    "pinned": false,
+    "repoDigests": [
+      "docker.io/library/import-2026-12-12@sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b"
+    ],
+    "repoTags": [
+      "docker.io/library/vk-lab5-pairs:local"
+    ],
+    "size": "77600594",
+    "uid": {
+      "value": "10001"
+    },
+    "username": ""
+  }
+}

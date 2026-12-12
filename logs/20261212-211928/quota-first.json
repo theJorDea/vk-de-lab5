@@ -1,0 +1,37 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "quota-first"
+  },
+  "spec": {
+    "restartPolicy": "Never",
+    "nodeSelector": {
+      "kubernetes.io/hostname": "desktop-control-plane"
+    },
+    "terminationGracePeriodSeconds": 1,
+    "automountServiceAccountToken": false,
+    "containers": [
+      {
+        "name": "reserve",
+        "image": "vk-lab5-pairs:local",
+        "imagePullPolicy": "Never",
+        "command": [
+          "python",
+          "-c",
+          "import time; time.sleep(600)"
+        ],
+        "resources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "32Mi"
+          },
+          "limits": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        }
+      }
+    ]
+  }
+}

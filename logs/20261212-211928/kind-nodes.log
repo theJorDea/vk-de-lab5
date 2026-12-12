@@ -1,0 +1,2 @@
+$ docker --context desktop-linux ps --filter label=io.x-k8s.kind.cluster=desktop --format {{.Names}}
+desktop-control-plane

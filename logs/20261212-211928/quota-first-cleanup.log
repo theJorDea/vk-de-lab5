@@ -1,0 +1,2 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928-quota delete pod quota-first --ignore-not-found --wait=false
+pod "quota-first" deleted from vk-lab5-1212211928-quota namespace

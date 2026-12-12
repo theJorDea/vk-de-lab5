@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setmainfont{Arial}
+\setmonofont{Consolas}
+\usepackage[a4paper,margin=21mm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+VK Education. Инженерия данных\\[6pt]
+{\Large\bfseries Лабораторная работа №5. Менеджеры ресурсов}\\[4pt]
+Левин К.В., группа J3314
+\end{center}
+
+\section{Расчёт и проверка}
+
+Вариант «Python-разработка» перенесён из №3. Использован тот же NDJSON
+и тот же маппер. Он фильтрует вакансии по сегменту и заголовку,
+удаляет повторы навыков внутри вакансии и формирует неупорядоченные пары.
+Вход разбит по границам строк на четыре части. Итоговый счётчик получается
+суммированием результатов частей. При равной частоте пары упорядочены
+лексикографически.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Пара & Число вакансий\\
+\midrule
+FastAPI + Python & 119\\
+Django + Python & 78\\
+Python + REST & 56\\
+PostgreSQL + Python & 53\\
+Python + SQL & 45\\
+Django + FastAPI & 38\\
+LLM + Python & 35\\
+pytest + Python & 32\\
+ООП + Python & 31\\
+Docker + Python & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Прогон выполнен 12 декабря 2026 г. на одном узле Docker Desktop kind
+с Kubernetes v1.36.4. Локальный образ
+\texttt{vk-lab5-pairs:local} импортирован в containerd узла.
+Одиночный Job и итоговый Job после четырёх мапперов получили
+488 уникальных пар и 2\,050 вхождений. Оба CSV побайтово совпали с №3,
+а топ-10 совпал в обоих запусках.
+
+\section{Перенос RustFS и запуск Jobs}
+
+RustFS 1.0.1 запущен через Deployment с PVC 1 GiB в состоянии
+\texttt{Bound}. S3 доступен внутри кластера по адресу \texttt{rustfs:9000}.
+Загрузчик перенёс четыре объекта №2 (6\,094\,947 байт) в бакет
+\texttt{vacancies} и побайтово проверил их повторным чтением.
+Исходный NDJSON и четыре части записаны в \texttt{hh-lake}.
+
+В Indexed Job с параллелизмом 4 завершились все четыре Pod.
+Части дали соответственно 1\,984, 3, 0 и 63 вхождения.
+Перекос связан с порядком вакансий во входном файле: примерно равные
+части содержат разное число записей выбранного сегмента.
+Reducer прочитал четыре промежуточных объекта S3, суммировал счётчики
+и записал \texttt{results/skills-2.csv} и \texttt{results/top10.csv}.
+
+\textbf{Артефакты прогона \texttt{20261212-211928}.}
+Сводка и топ-10 сохранены в \texttt{summary.json} и \texttt{top10.csv}.
+Причины остановки и планирования записаны в выводах \texttt{kubectl describe}
+и \texttt{scheduling-events.log}. Отказ API сохранён в \texttt{quota-second.log}.
+
+\newpage
+\section{Проверки ресурсов Kubernetes}
+
+\textbf{Память.} При лимите 8 МиБ контейнер завершился с
+\texttt{OOMKilled}, код 137. Профильный запуск с лимитом 128 МиБ показал
+пик cgroup 15,00 МиБ (15\,728\,640 байт). При запасе 25\% расчёт даёт
+19 МиБ после округления вверх. Минимальный лимит сценария равен заявке
+32 МиБ, поэтому для повтора выбран предел 32 МиБ.
+Повтор завершился с кодом 0 при пике cgroup 14,94 МиБ.
+У reducer, который читает RustFS, пик составил 45,66 МиБ при лимите 160 МиБ.
+
+\textbf{CPU и вытеснение.} На узле было доступно 10\,950m CPU по заявкам.
+\texttt{cpu-holder} запросил 10\,800m, оставив 150m.
+\texttt{cpu-waiter} с заявкой 300m остался в \texttt{Pending}.
+Планировщик записал \texttt{FailedScheduling} и \texttt{Insufficient cpu}.
+Pod \texttt{cpu-high} с приоритетом 0 вытеснил \texttt{cpu-holder}
+с приоритетом -10. Журнал зафиксировал \texttt{Preempted},
+после чего \texttt{cpu-high} и \texttt{cpu-waiter} перешли в \texttt{Running}.
+Планировщик учитывает заявки CPU, а предел ограничивает процессорное время.
+
+\textbf{Квота.} В отдельном namespace с квотой на один Pod
+\texttt{quota-first} был принят. При создании \texttt{quota-second} API
+вернул \texttt{Forbidden: exceeded quota}. В журнале указано:
+\texttt{requested: pods=1, used: pods=1, limited: pods=1}.
+В опыте с нехваткой CPU Pod был создан и ждал планирования.
+
+\section{Соответствие YARN, Mesos и Kubernetes}
+
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{24mm}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+Функция & YARN & Mesos & Kubernetes\\
+\midrule
+Ресурсы и размещение & Resource\allowbreak Manager и его Scheduler &
+Master распределяет предложения, scheduler фреймворка выбирает задачи &
+kube-scheduler выбирает узел для Pod по заявкам и ограничениям\\
+Исполнение на узле & NodeManager запускает контейнеры &
+Agent запускает задачи через executor &
+kubelet управляет Pod через контейнерный рантайм\\
+Координация задач & Application\allowbreak Master ведёт своё приложение &
+Scheduler и executor входят во фреймворк &
+Контроллер Job следит за завершением Pod. Логику вычисления ведёт приложение\\
+Политики & Capacity Scheduler, доли очередей &
+Роли, квоты и распределение ресурсных предложений &
+Приоритеты, вытеснение и квоты namespace\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+Общий пул позволяет, например, использовать освободившиеся узлы MapReduce
+для задач Spark. В YARN это обеспечивают запросы ApplicationMaster к
+ResourceManager. В Mesos master предлагает ресурсы, а фреймворк решает,
+какие задачи запустить. В Kubernetes приложение объявляет требования
+к Pod, а планировщик выбирает узел. Job поддерживает жизненный цикл
+пакетного расчёта, а состояние кластера хранится в etcd.
+
+В YARN очередь с гарантированной долей ресурсов помогает короткому
+запросу получить ресурсы при загруженном кластере. Mesos может предложить
+отклонённые ресурсы другому фреймворку. При отказе активного мастера
+Mesos резервный избирается через ZooKeeper.
+
+\small
+Источники: К.~Хицко, «Менеджеры ресурсов YARN и Mesos», лекция 5.
+\href{https://hadoop.apache.org/docs/current/hadoop-yarn/hadoop-yarn-site/YARN}{Архитектура YARN}.
+\href{https://mesos.apache.org/assets/papers/nsdi_mesos.pdf}{Архитектура Mesos}.
+\href{https://kubernetes.io/docs/concepts/workloads/controllers/job/}{Kubernetes Jobs},
+\href{https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/}{ресурсы},
+\href{https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/}{приоритеты} и
+\href{https://kubernetes.io/docs/concepts/policy/resource-quotas/}{квоты}.
+\end{document}

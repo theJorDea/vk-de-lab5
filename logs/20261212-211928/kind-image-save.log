@@ -1,0 +1,1 @@
+$ docker --context desktop-linux image save -o %USERPROFILE%\AppData\Local\Temp\vk-lab5-image-5s573ukm\pairs-image.tar vk-lab5-pairs:local

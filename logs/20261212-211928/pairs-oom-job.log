@@ -1,0 +1,45 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe job pairs-oom
+Name:                     pairs-oom
+Namespace:                vk-lab5-1212211928
+Selector:                 batch.kubernetes.io/controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+Labels:                   batch.kubernetes.io/controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+                          batch.kubernetes.io/job-name=pairs-oom
+                          controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+                          job-name=pairs-oom
+Annotations:              <none>
+Parallelism:              1
+Completions:              1
+Completion Mode:          NonIndexed
+Suspend:                  false
+Backoff Limit:            0
+Start Time:               Sat, 12 Dec 2026 21:19:37 +0300
+Active Deadline Seconds:  180s
+Pods Statuses:            0 Active (0 Ready) / 0 Succeeded / 1 Failed
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+           batch.kubernetes.io/job-name=pairs-oom
+           controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+           job-name=pairs-oom
+  Containers:
+   pairs:
+    Image:      vk-lab5-pairs:local
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      single
+    Limits:
+      cpu:     500m
+      memory:  8Mi
+    Requests:
+      cpu:         100m
+      memory:      8Mi
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type     Reason                Age   From            Message
+  ----     ------                ----  ----            -------
+  Normal   SuccessfulCreate      9s    job-controller  Created pod: pairs-oom-xqq2r
+  Warning  BackoffLimitExceeded  1s    job-controller  Job has reached the specified backoff limit

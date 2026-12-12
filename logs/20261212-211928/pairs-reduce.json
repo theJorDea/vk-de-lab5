@@ -1,0 +1,44 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "pairs-reduce"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 180,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "pairs",
+            "image": "vk-lab5-pairs:local",
+            "imagePullPolicy": "Never",
+            "args": [
+              "reduce"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "32Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "160Mi"
+              }
+            },
+            "envFrom": [
+              {
+                "secretRef": {
+                  "name": "lab5-s3"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

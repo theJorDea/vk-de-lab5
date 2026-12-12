@@ -1,0 +1,4 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 apply -f manifests/rustfs.yaml
+persistentvolumeclaim/rustfs-data created
+service/rustfs created
+deployment.apps/rustfs created

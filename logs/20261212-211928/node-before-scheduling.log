@@ -1,0 +1,81 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe node desktop-control-plane
+Name:               desktop-control-plane
+Roles:              control-plane
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/os=linux
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=desktop-control-plane
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=
+Annotations:        node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Sat, 12 Dec 2026 21:02:42 +0300
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  desktop-control-plane
+  AcquireTime:     <unset>
+  RenewTime:       Sat, 12 Dec 2026 21:20:47 +0300
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Sat, 12 Dec 2026 21:20:45 +0300   Sat, 12 Dec 2026 21:02:41 +0300   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Sat, 12 Dec 2026 21:20:45 +0300   Sat, 12 Dec 2026 21:02:41 +0300   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Sat, 12 Dec 2026 21:20:45 +0300   Sat, 12 Dec 2026 21:02:41 +0300   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Sat, 12 Dec 2026 21:20:45 +0300   Sat, 12 Dec 2026 21:03:05 +0300   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.27.0.2
+  Hostname:    desktop-control-plane
+Capacity:
+  cpu:                12
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8049868Ki
+  pods:               110
+Allocatable:
+  cpu:                12
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8049868Ki
+  pods:               110
+System Info:
+  Machine ID:                 70bc6d0f77db4fe59e2879be7cbbc8ce
+  System UUID:                70bc6d0f77db4fe59e2879be7cbbc8ce
+  Boot ID:                    d5520a38-1790-40bd-9903-5c2b0b00bf08
+  Kernel Version:             6.6.87.2-microsoft-standard-WSL2
+  OS Image:                   Debian GNU/Linux 13 (trixie)
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.3.4
+  Kubelet Version:            v1.36.4
+PodCIDR:                      10.244.0.0/24
+PodCIDRs:                     10.244.0.0/24
+ProviderID:                   kind://docker/desktop/desktop-control-plane
+Non-terminated Pods:          (10 in total)
+  Namespace                   Name                                             CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                             ------------  ----------  ---------------  -------------  ---
+  kube-system                 coredns-589f44dc88-hjtlj                         100m (0%)     0 (0%)      70Mi (0%)        170Mi (2%)     17m
+  kube-system                 coredns-589f44dc88-hrj26                         100m (0%)     0 (0%)      70Mi (0%)        170Mi (2%)     17m
+  kube-system                 etcd-desktop-control-plane                       100m (0%)     0 (0%)      100Mi (1%)       0 (0%)         18m
+  kube-system                 kindnet-hc8db                                    100m (0%)     0 (0%)      50Mi (0%)        0 (0%)         17m
+  kube-system                 kube-apiserver-desktop-control-plane             250m (2%)     0 (0%)      0 (0%)           0 (0%)         18m
+  kube-system                 kube-controller-manager-desktop-control-plane    200m (1%)     0 (0%)      0 (0%)           0 (0%)         18m
+  kube-system                 kube-proxy-bcg6f                                 0 (0%)        0 (0%)      0 (0%)           0 (0%)         17m
+  kube-system                 kube-scheduler-desktop-control-plane             100m (0%)     0 (0%)      0 (0%)           0 (0%)         18m
+  local-path-storage          local-path-provisioner-56c4685b7c-dcq2z          0 (0%)        0 (0%)      0 (0%)           0 (0%)         17m
+  vk-lab5-1212211928          rustfs-8b6db8db5-6lzhk                           100m (0%)     500m (4%)   128Mi (1%)       384Mi (4%)     51s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                1050m (8%)  500m (4%)
+  memory             418Mi (5%)  724Mi (9%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+Events:
+  Type    Reason          Age   From             Message
+  ----    ------          ----  ----             -------
+  Normal  RegisteredNode  17m   node-controller  Node desktop-control-plane event: Registered Node desktop-control-plane in Controller

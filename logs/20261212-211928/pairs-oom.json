@@ -1,0 +1,37 @@
+{
+  "apiVersion": "batch/v1",
+  "kind": "Job",
+  "metadata": {
+    "name": "pairs-oom"
+  },
+  "spec": {
+    "backoffLimit": 0,
+    "activeDeadlineSeconds": 180,
+    "template": {
+      "spec": {
+        "restartPolicy": "Never",
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "name": "pairs",
+            "image": "vk-lab5-pairs:local",
+            "imagePullPolicy": "Never",
+            "args": [
+              "single"
+            ],
+            "resources": {
+              "requests": {
+                "cpu": "100m",
+                "memory": "8Mi"
+              },
+              "limits": {
+                "cpu": "500m",
+                "memory": "8Mi"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

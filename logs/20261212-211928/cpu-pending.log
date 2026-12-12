@@ -1,0 +1,41 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe pod cpu-waiter
+Name:                 cpu-waiter
+Namespace:            vk-lab5-1212211928
+Priority:             -10
+Priority Class Name:  vk-lab5-1212211928-low
+Service Account:      default
+Node:                 <none>
+Labels:               <none>
+Annotations:          <none>
+Status:               Pending
+IP:                   
+IPs:                  <none>
+Containers:
+  reserve:
+    Image:      vk-lab5-pairs:local
+    Port:       <none>
+    Host Port:  <none>
+    Command:
+      python
+      -c
+      import time; time.sleep(600)
+    Limits:
+      cpu:     300m
+      memory:  64Mi
+    Requests:
+      cpu:        300m
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type           Status
+  PodScheduled   False 
+Volumes:         <none>
+QoS Class:       Burstable
+Node-Selectors:  kubernetes.io/hostname=desktop-control-plane
+Tolerations:     node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                 node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason            Age   From               Message
+  ----     ------            ----  ----               -------
+  Warning  FailedScheduling  0s    default-scheduler  0/1 nodes are available: 1 Insufficient cpu. no new claims to deallocate, preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.

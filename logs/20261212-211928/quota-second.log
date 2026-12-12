@@ -1,0 +1,2 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928-quota create -f -
+Error from server (Forbidden): error when creating "STDIN": pods "quota-second" is forbidden: exceeded quota: lab5-budget, requested: pods=1, used: pods=1, limited: pods=1

@@ -1,0 +1,1 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 logs pairs-oom-xqq2r

@@ -1,0 +1,82 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 get events --sort-by=.metadata.creationTimestamp
+LAST SEEN   TYPE      REASON                  OBJECT                              MESSAGE
+79s         Normal    Scheduled               pod/pairs-oom-xqq2r                 Successfully assigned vk-lab5-1212211928/pairs-oom-xqq2r to desktop-control-plane
+79s         Normal    SuccessfulCreate        job/pairs-oom                       Created pod: pairs-oom-xqq2r
+78s         Normal    Pulled                  pod/pairs-oom-xqq2r                 Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+78s         Normal    Created                 pod/pairs-oom-xqq2r                 Container created
+78s         Normal    Started                 pod/pairs-oom-xqq2r                 Container started
+71s         Warning   BackoffLimitExceeded    job/pairs-oom                       Job has reached the specified backoff limit
+69s         Normal    Started                 pod/pairs-profile-rhznb             Container started
+69s         Normal    SuccessfulCreate        job/pairs-profile                   Created pod: pairs-profile-rhznb
+69s         Normal    Created                 pod/pairs-profile-rhznb             Container created
+69s         Normal    Pulled                  pod/pairs-profile-rhznb             Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+69s         Normal    Scheduled               pod/pairs-profile-rhznb             Successfully assigned vk-lab5-1212211928/pairs-profile-rhznb to desktop-control-plane
+66s         Normal    Completed               job/pairs-profile                   Job completed
+63s         Normal    Scheduled               pod/pairs-tuned-lvjcf               Successfully assigned vk-lab5-1212211928/pairs-tuned-lvjcf to desktop-control-plane
+63s         Normal    Pulled                  pod/pairs-tuned-lvjcf               Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+63s         Normal    Created                 pod/pairs-tuned-lvjcf               Container created
+63s         Normal    Started                 pod/pairs-tuned-lvjcf               Container started
+63s         Normal    SuccessfulCreate        job/pairs-tuned                     Created pod: pairs-tuned-lvjcf
+60s         Normal    Completed               job/pairs-tuned                     Job completed
+59s         Normal    ScalingReplicaSet       deployment/rustfs                   Scaled up replica set rustfs-8b6db8db5 from 0 to 1
+59s         Normal    SuccessfulCreate        replicaset/rustfs-8b6db8db5         Created pod: rustfs-8b6db8db5-6lzhk
+59s         Normal    WaitForFirstConsumer    persistentvolumeclaim/rustfs-data   waiting for first consumer to be created before binding
+59s         Normal    ExternalProvisioning    persistentvolumeclaim/rustfs-data   Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.
+59s         Normal    Provisioning            persistentvolumeclaim/rustfs-data   External provisioner is provisioning volume for claim "vk-lab5-1212211928/rustfs-data"
+56s         Normal    ProvisioningSucceeded   persistentvolumeclaim/rustfs-data   Successfully provisioned volume pvc-98e5b0c4-258e-469c-af18-91d12d1d87b0
+55s         Normal    Scheduled               pod/rustfs-8b6db8db5-6lzhk          Successfully assigned vk-lab5-1212211928/rustfs-8b6db8db5-6lzhk to desktop-control-plane
+54s         Normal    Pulling                 pod/rustfs-8b6db8db5-6lzhk          Pulling image "rustfs/rustfs:1.0.1"
+38s         Normal    Pulled                  pod/rustfs-8b6db8db5-6lzhk          Successfully pulled image "rustfs/rustfs:1.0.1" in 16.763s (16.763s including waiting). Image size: 111133450 bytes.
+38s         Normal    Created                 pod/rustfs-8b6db8db5-6lzhk          Container created
+37s         Warning   Unhealthy               pod/rustfs-8b6db8db5-6lzhk          Readiness probe failed: HTTP probe failed with statuscode: 503
+37s         Normal    Started                 pod/rustfs-8b6db8db5-6lzhk          Container started
+37s         Warning   Unhealthy               pod/rustfs-8b6db8db5-6lzhk          Readiness probe failed: Get "http://10.244.0.9:9000/health/ready": dial tcp 10.244.0.9:9000: connect: connection refused
+34s         Normal    Created                 pod/s3-seed-kj7zq                   Container created
+34s         Normal    SuccessfulCreate        job/s3-seed                         Created pod: s3-seed-kj7zq
+34s         Normal    Started                 pod/s3-seed-kj7zq                   Container started
+34s         Normal    Scheduled               pod/s3-seed-kj7zq                   Successfully assigned vk-lab5-1212211928/s3-seed-kj7zq to desktop-control-plane
+34s         Normal    Pulled                  pod/s3-seed-kj7zq                   Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+27s         Normal    Completed               job/s3-seed                         Job completed
+25s         Normal    SuccessfulCreate        job/pairs-map                       Created pod: pairs-map-2-kx8sf
+25s         Normal    Scheduled               pod/pairs-map-0-zf9cz               Successfully assigned vk-lab5-1212211928/pairs-map-0-zf9cz to desktop-control-plane
+25s         Normal    SuccessfulCreate        job/pairs-map                       Created pod: pairs-map-3-4lp8g
+25s         Normal    Scheduled               pod/pairs-map-1-wplqx               Successfully assigned vk-lab5-1212211928/pairs-map-1-wplqx to desktop-control-plane
+25s         Normal    SuccessfulCreate        job/pairs-map                       Created pod: pairs-map-0-zf9cz
+25s         Normal    SuccessfulCreate        job/pairs-map                       Created pod: pairs-map-1-wplqx
+25s         Normal    Scheduled               pod/pairs-map-2-kx8sf               Successfully assigned vk-lab5-1212211928/pairs-map-2-kx8sf to desktop-control-plane
+25s         Normal    Scheduled               pod/pairs-map-3-4lp8g               Successfully assigned vk-lab5-1212211928/pairs-map-3-4lp8g to desktop-control-plane
+23s         Normal    Pulled                  pod/pairs-map-0-zf9cz               Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+23s         Normal    Pulled                  pod/pairs-map-2-kx8sf               Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+22s         Normal    Pulled                  pod/pairs-map-3-4lp8g               Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+22s         Normal    Created                 pod/pairs-map-0-zf9cz               Container created
+22s         Normal    Started                 pod/pairs-map-0-zf9cz               Container started
+22s         Normal    Pulled                  pod/pairs-map-1-wplqx               Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+21s         Normal    Started                 pod/pairs-map-1-wplqx               Container started
+21s         Normal    Created                 pod/pairs-map-2-kx8sf               Container created
+21s         Normal    Started                 pod/pairs-map-2-kx8sf               Container started
+21s         Normal    Created                 pod/pairs-map-3-4lp8g               Container created
+21s         Normal    Started                 pod/pairs-map-3-4lp8g               Container started
+21s         Normal    Created                 pod/pairs-map-1-wplqx               Container created
+18s         Normal    Completed               job/pairs-map                       Job completed
+14s         Normal    SuccessfulCreate        job/pairs-reduce                    Created pod: pairs-reduce-xm6ch
+14s         Normal    Pulled                  pod/pairs-reduce-xm6ch              Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+14s         Normal    Scheduled               pod/pairs-reduce-xm6ch              Successfully assigned vk-lab5-1212211928/pairs-reduce-xm6ch to desktop-control-plane
+13s         Normal    Started                 pod/pairs-reduce-xm6ch              Container started
+13s         Normal    Created                 pod/pairs-reduce-xm6ch              Container created
+10s         Normal    Completed               job/pairs-reduce                    Job completed
+7s          Normal    Pulled                  pod/cpu-holder                      Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+7s          Normal    Scheduled               pod/cpu-holder                      Successfully assigned vk-lab5-1212211928/cpu-holder to desktop-control-plane
+7s          Normal    Started                 pod/cpu-holder                      Container started
+7s          Normal    Created                 pod/cpu-holder                      Container created
+4s          Warning   FailedScheduling        pod/cpu-waiter                      0/1 nodes are available: 1 Insufficient cpu. no new claims to deallocate, preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.
+3s          Normal    Killing                 pod/cpu-holder                      Stopping container reserve
+3s          Normal    Preempted               pod/cpu-holder                      Preempted by pod 180cecd7-95cc-4679-a680-ceadf151cb32 on node desktop-control-plane
+3s          Warning   FailedScheduling        pod/cpu-high                        0/1 nodes are available: 1 Insufficient cpu.
+1s          Normal    Started                 pod/cpu-high                        Container started
+1s          Normal    Created                 pod/cpu-high                        Container created
+1s          Normal    Pulled                  pod/cpu-high                        Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+1s          Normal    Scheduled               pod/cpu-high                        Successfully assigned vk-lab5-1212211928/cpu-high to desktop-control-plane
+1s          Normal    Scheduled               pod/cpu-waiter                      Successfully assigned vk-lab5-1212211928/cpu-waiter to desktop-control-plane
+1s          Normal    Pulled                  pod/cpu-waiter                      Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+1s          Normal    Created                 pod/cpu-waiter                      Container created
+1s          Normal    Started                 pod/cpu-waiter                      Container started

@@ -1,0 +1,60 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe pod pairs-oom-xqq2r
+Name:             pairs-oom-xqq2r
+Namespace:        vk-lab5-1212211928
+Priority:         0
+Service Account:  default
+Node:             desktop-control-plane/172.27.0.2
+Start Time:       Sat, 12 Dec 2026 21:19:37 +0300
+Labels:           batch.kubernetes.io/controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+                  batch.kubernetes.io/job-name=pairs-oom
+                  controller-uid=a35f25b6-1019-436c-9c8e-1eb841159cf0
+                  job-name=pairs-oom
+Annotations:      <none>
+Status:           Failed
+IP:               10.244.0.5
+IPs:
+  IP:           10.244.0.5
+Controlled By:  Job/pairs-oom
+Containers:
+  pairs:
+    Container ID:  containerd://6521cb127fef301aa9f3f1d19b3607d4f2d87f970debedd80021e2f54e21e059
+    Image:         vk-lab5-pairs:local
+    Image ID:      docker.io/library/import-2026-12-12@sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      single
+    State:          Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+      Started:      Sat, 12 Dec 2026 21:19:38 +0300
+      Finished:     Sat, 12 Dec 2026 21:19:38 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  8Mi
+    Requests:
+      cpu:        100m
+      memory:     8Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  10s   default-scheduler  Successfully assigned vk-lab5-1212211928/pairs-oom-xqq2r to desktop-control-plane
+  Normal  Pulled     9s    kubelet            spec.containers{pairs}: Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+  Normal  Created    9s    kubelet            spec.containers{pairs}: Container created
+  Normal  Started    9s    kubelet            spec.containers{pairs}: Container started

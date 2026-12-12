@@ -1,0 +1,12 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 get pvc,pod,service -o wide
+NAME                                STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/rustfs-data   Bound    pvc-98e5b0c4-258e-469c-af18-91d12d1d87b0   1Gi        RWO            standard       <unset>                 24s   Filesystem
+
+NAME                         READY   STATUS      RESTARTS   AGE   IP           NODE                    NOMINATED NODE   READINESS GATES
+pod/pairs-oom-xqq2r          0/1     OOMKilled   0          44s   10.244.0.5   desktop-control-plane   <none>           <none>
+pod/pairs-profile-rhznb      0/1     Completed   0          34s   10.244.0.6   desktop-control-plane   <none>           <none>
+pod/pairs-tuned-lvjcf        0/1     Completed   0          28s   10.244.0.7   desktop-control-plane   <none>           <none>
+pod/rustfs-8b6db8db5-6lzhk   1/1     Running     0          24s   10.244.0.9   desktop-control-plane   <none>           <none>
+
+NAME             TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/rustfs   ClusterIP   10.96.177.14   <none>        9000/TCP   24s   app=rustfs

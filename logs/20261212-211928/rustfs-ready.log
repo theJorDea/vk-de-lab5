@@ -1,0 +1,3 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 rollout status deployment/rustfs --timeout=65s
+Waiting for deployment "rustfs" rollout to finish: 0 of 1 updated replicas are available...
+deployment "rustfs" successfully rolled out

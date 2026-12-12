@@ -1,0 +1,9 @@
+$ docker --context desktop-linux exec -i desktop-control-plane ctr --namespace=k8s.io images import --platform linux/amd64 --digests -
+import 2026 12 12@sha256:72139bf8ff7aff5	saved	
+application/vnd.oci.image.index.v1+json sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b
+Importing	elapsed: 5.5 s	total:   0.0 B	(0.0 B/s)	
+import 2026 12 12@sha256:72139bf8ff7aff5	saved	
+docker.io/library/vk lab5 pairs:local   	saved	
+application/vnd.oci.image.index.v1+json sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b
+application/vnd.oci.image.index.v1+json sha256:c3c3ade228a3d88927c03560b85f5fb2b42301528d9ef44605cb7a3df22a8c0b
+Importing	elapsed: 5.5 s	total:   0.0 B	(0.0 B/s)	

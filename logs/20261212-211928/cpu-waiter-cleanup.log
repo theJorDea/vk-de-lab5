@@ -1,0 +1,2 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 delete pod cpu-waiter --ignore-not-found --wait=false
+pod "cpu-waiter" deleted from vk-lab5-1212211928 namespace

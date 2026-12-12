@@ -1,0 +1,60 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe pod pairs-tuned-lvjcf
+Name:             pairs-tuned-lvjcf
+Namespace:        vk-lab5-1212211928
+Priority:         0
+Service Account:  default
+Node:             desktop-control-plane/172.27.0.2
+Start Time:       Sat, 12 Dec 2026 21:19:53 +0300
+Labels:           batch.kubernetes.io/controller-uid=09300cd9-8c8e-40c2-9d77-a24f0490e62b
+                  batch.kubernetes.io/job-name=pairs-tuned
+                  controller-uid=09300cd9-8c8e-40c2-9d77-a24f0490e62b
+                  job-name=pairs-tuned
+Annotations:      <none>
+Status:           Succeeded
+IP:               10.244.0.7
+IPs:
+  IP:           10.244.0.7
+Controlled By:  Job/pairs-tuned
+Containers:
+  pairs:
+    Container ID:  containerd://9393ca50fe8dc2e09fd5024b428646688b68050d3e0e2247ef8737d6941cd8ec
+    Image:         vk-lab5-pairs:local
+    Image ID:      docker.io/library/import-2026-12-12@sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      single
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Sat, 12 Dec 2026 21:19:53 +0300
+      Finished:     Sat, 12 Dec 2026 21:19:53 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  32Mi
+    Requests:
+      cpu:        100m
+      memory:     32Mi
+    Environment:  <none>
+    Mounts:       <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  3s    default-scheduler  Successfully assigned vk-lab5-1212211928/pairs-tuned-lvjcf to desktop-control-plane
+  Normal  Pulled     3s    kubelet            spec.containers{pairs}: Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+  Normal  Created    3s    kubelet            spec.containers{pairs}: Container created
+  Normal  Started    3s    kubelet            spec.containers{pairs}: Container started

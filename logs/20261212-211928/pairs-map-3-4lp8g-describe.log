@@ -1,0 +1,64 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe pod pairs-map-3-4lp8g
+Name:             pairs-map-3-4lp8g
+Namespace:        vk-lab5-1212211928
+Priority:         0
+Service Account:  default
+Node:             desktop-control-plane/172.27.0.2
+Start Time:       Sat, 12 Dec 2026 21:20:32 +0300
+Labels:           batch.kubernetes.io/controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+                  batch.kubernetes.io/job-completion-index=3
+                  batch.kubernetes.io/job-name=pairs-map
+                  controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+                  job-name=pairs-map
+Annotations:      batch.kubernetes.io/job-completion-index: 3
+Status:           Succeeded
+IP:               10.244.0.14
+IPs:
+  IP:           10.244.0.14
+Controlled By:  Job/pairs-map
+Containers:
+  pairs:
+    Container ID:  containerd://74a1788920eba06e8bf09687ad77d325d0522e5187d170379588c48e052970df
+    Image:         vk-lab5-pairs:local
+    Image ID:      docker.io/library/import-2026-12-12@sha256:72139bf8ff7aff5e8d6ebe5b192c8ff6268aaf88ef0c7682904f86c5bd77b16b
+    Port:          <none>
+    Host Port:     <none>
+    Args:
+      map
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Sat, 12 Dec 2026 21:20:35 +0300
+      Finished:     Sat, 12 Dec 2026 21:20:37 +0300
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  160Mi
+    Requests:
+      cpu:     100m
+      memory:  32Mi
+    Environment Variables from:
+      lab5-s3  Secret  Optional: false
+    Environment:
+      JOB_COMPLETION_INDEX:   (v1:metadata.labels['batch.kubernetes.io/job-completion-index'])
+    Mounts:                  <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  10s   default-scheduler  Successfully assigned vk-lab5-1212211928/pairs-map-3-4lp8g to desktop-control-plane
+  Normal  Pulled     7s    kubelet            spec.containers{pairs}: Container image "vk-lab5-pairs:local" already present on machine and can be accessed by the pod
+  Normal  Created    6s    kubelet            spec.containers{pairs}: Container created
+  Normal  Started    6s    kubelet            spec.containers{pairs}: Container started

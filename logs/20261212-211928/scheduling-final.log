@@ -1,0 +1,14 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 get pods -o wide
+NAME                     READY   STATUS      RESTARTS   AGE   IP            NODE                    NOMINATED NODE   READINESS GATES
+cpu-high                 1/1     Running     0          4s    10.244.0.17   desktop-control-plane   <none>           <none>
+cpu-waiter               1/1     Running     0          5s    10.244.0.18   desktop-control-plane   <none>           <none>
+pairs-map-0-zf9cz        0/1     Completed   0          26s   10.244.0.11   desktop-control-plane   <none>           <none>
+pairs-map-1-wplqx        0/1     Completed   0          26s   10.244.0.13   desktop-control-plane   <none>           <none>
+pairs-map-2-kx8sf        0/1     Completed   0          26s   10.244.0.12   desktop-control-plane   <none>           <none>
+pairs-map-3-4lp8g        0/1     Completed   0          26s   10.244.0.14   desktop-control-plane   <none>           <none>
+pairs-oom-xqq2r          0/1     OOMKilled   0          80s   10.244.0.5    desktop-control-plane   <none>           <none>
+pairs-profile-rhznb      0/1     Completed   0          70s   10.244.0.6    desktop-control-plane   <none>           <none>
+pairs-reduce-xm6ch       0/1     Completed   0          15s   10.244.0.15   desktop-control-plane   <none>           <none>
+pairs-tuned-lvjcf        0/1     Completed   0          64s   10.244.0.7    desktop-control-plane   <none>           <none>
+rustfs-8b6db8db5-6lzhk   1/1     Running     0          60s   10.244.0.9    desktop-control-plane   <none>           <none>
+s3-seed-kj7zq            0/1     Completed   0          35s   10.244.0.10   desktop-control-plane   <none>           <none>

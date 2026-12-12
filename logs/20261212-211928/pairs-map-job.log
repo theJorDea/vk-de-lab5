@@ -1,0 +1,53 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 describe job pairs-map
+Name:                     pairs-map
+Namespace:                vk-lab5-1212211928
+Selector:                 batch.kubernetes.io/controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+Labels:                   batch.kubernetes.io/controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+                          batch.kubernetes.io/job-name=pairs-map
+                          controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+                          job-name=pairs-map
+Annotations:              <none>
+Parallelism:              4
+Completions:              4
+Completion Mode:          Indexed
+Suspend:                  false
+Backoff Limit:            0
+Start Time:               Sat, 12 Dec 2026 21:20:31 +0300
+Completed At:             Sat, 12 Dec 2026 21:20:38 +0300
+Duration:                 7s
+Active Deadline Seconds:  180s
+Pods Statuses:            0 Active (0 Ready) / 4 Succeeded / 0 Failed
+Completed Indexes:        0-3
+Pod Template:
+  Labels:  batch.kubernetes.io/controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+           batch.kubernetes.io/job-name=pairs-map
+           controller-uid=0d88b863-0646-41c6-91f5-a967ab4d40c1
+           job-name=pairs-map
+  Containers:
+   pairs:
+    Image:      vk-lab5-pairs:local
+    Port:       <none>
+    Host Port:  <none>
+    Args:
+      map
+    Limits:
+      cpu:     500m
+      memory:  160Mi
+    Requests:
+      cpu:     100m
+      memory:  32Mi
+    Environment Variables from:
+      lab5-s3      Secret  Optional: false
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Events:
+  Type    Reason            Age   From            Message
+  ----    ------            ----  ----            -------
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: pairs-map-0-zf9cz
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: pairs-map-2-kx8sf
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: pairs-map-1-wplqx
+  Normal  SuccessfulCreate  8s    job-controller  Created pod: pairs-map-3-4lp8g
+  Normal  Completed         1s    job-controller  Job completed

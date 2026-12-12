@@ -1,0 +1,10 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928-quota describe resourcequota lab5-budget
+Name:            lab5-budget
+Namespace:       vk-lab5-1212211928-quota
+Resource         Used  Hard
+--------         ----  ----
+limits.cpu       100m  500m
+limits.memory    64Mi  256Mi
+pods             1     1
+requests.cpu     100m  250m
+requests.memory  32Mi  128Mi

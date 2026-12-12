@@ -1,0 +1,2 @@
+$ kubectl --context docker-desktop --request-timeout=70s -n vk-lab5-1212211928 logs pairs-map-1-wplqx
+{"shard": 1, "unique_pairs": 3, "total": 3, "peak_rss_bytes": 58994688, "cgroup_peak_bytes": 47759360}
